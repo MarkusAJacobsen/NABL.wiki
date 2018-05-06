@@ -1,7 +1,7 @@
 #### Imt3673 school report
 
 #### Current state
-See Readme for done/todo
+See Readme for done/todo/taiga board
 ##### Javadoc
 The majority of the code base is documented, there are some exceptions. We cannot guarantee that all the MVC view components or MVC controllers are fully documented. Classes implementing interfaces should not necessary include documentation, but rather have it in the interface.  
 
