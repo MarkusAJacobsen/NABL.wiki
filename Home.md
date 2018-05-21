@@ -1,4 +1,5 @@
 Welcome to the NABL wiki!
 
-[Imt3673 report](report)
+[Mobile Development (IMT3673) report](IMT3673 report)
+[Professional Programming (IMT3602) report](IMT3602 report)
 
