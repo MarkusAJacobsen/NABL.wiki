@@ -27,6 +27,8 @@ In order to always have a compiling `develop` branch, and ensure the quality of 
 1. Protected branches, only enabling contributions through pull requests.
 2. These pull requests had to pass CircleCI, and be reviewed and approved by another developer
 
+
+
     Group discussion
         How you controlled process and communication systems during development
         Use of version control systems, ticket tracking, branching, version control
