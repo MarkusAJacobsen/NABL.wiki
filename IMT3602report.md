@@ -1,7 +1,6 @@
 ##### Professional Programming report
 
 * This report is written by Markus André Jacobsen. 
-* I will sometimes refer to a plural pronoun (we or our), this felt more natural due to it being a group assignment, and many of the decisions were done as a collective. 
 
 #### Application introduction
 NABL: Not a bad (time) logger, is an hour logger written for Android. Our vision was to be a middle ground between corporate heavy systems, i.e. Visma, and casual activity loggers. As described in other places, the application is intended for sole proprietorships or smaller teams. The application is written by three students from NTNU Gjøvik.
@@ -19,6 +18,14 @@ To conclude, Java is most widely used in Android development, whereas Kotlin is 
 Due to this project being done in parallel with our Bachelor thesis, we did more of a remote development structure. This meant that most of the project management and communication were done through a Kanban board and a chatroom. 
  
 ![Project management - Taiga](https://i.imgur.com/uXKYk5V.png)
+
+I acted as a project leader in that I created the initial tasks and delegated them. Other team members added additional tasks as the project matured. 
+
+##### Version control
+In order to always have a compiling `develop` branch, and ensure the quality of collaborator contributions, 2 security measures where enacted. 
+
+1. Protected branches, only enabling contributions through pull requests.
+2. These pull requests had to pass CircleCI, and be reviewed and approved by another developer
 
     Group discussion
         How you controlled process and communication systems during development
