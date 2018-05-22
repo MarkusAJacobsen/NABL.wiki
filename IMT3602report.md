@@ -24,10 +24,12 @@ I acted as a project leader in that I created the initial tasks and delegated th
 ##### Version control
 In order to always have a compiling `develop` branch, and ensure the quality of collaborator contributions, 2 security measures where enacted. 
 
-1. Protected branches, only enabling contributions through pull requests.
+1. Protected branches, only enabling contributions through pull requests. (`Develop` and `Master` have these restrictions)
 2. These pull requests had to pass CircleCI, and be reviewed and approved by another developer
 
-This 
+These restrictions have a few advantages. It minimizes conflictions, enables peer review, and limits developer responsibility. When submitting a pull request, the responsible developer will immediately see if the contribution is eligible for merge. If not, the developer will have to solve the merge, before anyone is even allowed to merge the PR.  Peer review allows other developers to give feedback and request changes in pull requests, thus ensuring a higher quality of the contributions. Additionally, validate that appropriate tests are in place. As mentioned briefly before, this workflow will also limit developer's responsibility. This is because only a few developers are tasked with reviewing PRs, while the owner of the PR will have to take actions to comments and change requests. 
+
+In this project where I mainly responsible of doing PR reviews, approve and merge them. Another developer had to review my contributions.        
 
 **WIP**
 
