@@ -28,6 +28,7 @@ In order to always have a compiling `develop` branch, and ensure the quality of 
 2. These pull requests had to pass CircleCI, and be reviewed and approved by another developer
 
 
+**WIP**
 
     Group discussion
         How you controlled process and communication systems during development
