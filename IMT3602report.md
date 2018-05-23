@@ -115,9 +115,9 @@ The following files are included in the example:
 
 [IProjectInputView.java](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/MVCView/projectInput/IProjectInputView.java) - Interface 
 
-[ProjectInputView.java](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/MVCView/projectInput/ProjectInputView.java) - Class 
+[ProjectInputView.java](https://github.com/MarkusAJacobsen/NABL/blob/feature/logEntries/app/src/main/java/com/ntnu/wip/nabl/MVCView/projectInput/ProjectInputView.java) - Class 
 
-The first interface, IAbstractView specifies behaviour which is common for all future view implementations. This interface makes sense since multiple clients use the same set of methods. It contains three main methods.
+The first interface, IAbstractView specifies behaviour which is common for all future view implementations. This interface makes sense since multiple clients use the same set of methods, thus allowing control and easy extendability.
 
 ```java
 public interface IAbstractMvcView {
@@ -126,8 +126,8 @@ public interface IAbstractMvcView {
     void setActionBarTitle(String title);
 }
 ```
-The next interface is `IProjectInputView`, which extends `IAbstractMvcView`, and declares additional methods. The reason for having such specific interfaces is to limit each invidiual's responsibilities and encouring reusability. 
-This interface declares another interface `ProjectInputListener` which declares behaviour outwards, enabling triggering of methods in the Presenter by the client.   
+The next interface is `IProjectInputView`, which extends `IAbstractMvcView`, and declares additional methods. The reason for having such specific interfaces is to limit each invidiual interface's responsibilities and encouring reusability. 
+This interface declares another interface `ProjectInputListener` which dictates outgoing behaviour, enabling triggering of methods in the Presenter by the view.   
 
 ```java
 public interface IProjectInputView extends IAbstractMvcView{
@@ -163,18 +163,17 @@ public class ProjectInputView implements IProjectInputView, DatePickerDialog.OnD
 .
     @Override
     public boolean checkValidity() {
-        boolean completeResult = true;
+        boolean emptyFieldsPresent = true;
 
-        for(TextView view : textViews) {
-            if(view.getText().toString().trim().equals("")) {
-                setWarningDrawable(view);
-                completeResult = false;
+         for(TextView fieldToCheck : inputRequiredFields) {
+            if(fieldToCheck.getText().toString().trim().equals("")) {
+                setWarningDrawable(fieldToCheck);
+                emptyFieldsPresent = false;
             } else {
-                tryToRemoveDrawable(view);
+                tryToRemoveDrawable(fieldToCheck);
             }
         }
-
-        return completeResult;
+        return emptyFieldsPresent;
     }
 .
 .
@@ -197,12 +196,72 @@ In traditional Android Java, you have to find GUI elements as such:
         setContentView(R.layout.activity_main);
         btn = (Button) findViewById(R.id.activity2);
 ```
-Two problems arise with this in regards to our application. Firstly, we have made our Presenters implement the Android [Activity](https://developer.android.com/reference/android/app/Activity), meaning that we do not have access to the `onCreate` routine in any views. Secondly, there exist libraries handling this way cleaner. The `@BindView()` annotation is from the ButterKnife library, and replaces the above code listing with a 1 liner, declared in a similar fashion as a variable. 
+Two problems arise with this in regards to our application. Firstly, we have made our Presenters implement the Android [Activity](https://developer.android.com/reference/android/app/Activity), meaning that we do not have access to the `onCreate` routine in any views. Secondly, there exist libraries handling this way cleaner. The `@BindView()` annotation is from the ButterKnife library, and replaces the above code listing with a one-liner, declared in a similar fashion as a variable. 
+
+The rest of this chapter will be dedicated to talking about the one method which I included. `checkValidity()` has one responsibility - check if any of the required fields in the project input view GUI is empty. It contains one boolean `emptyFieldsPresent` which is either true or false at the end of the method, depending on the validity. The first code to run is a `for` loop, this loops through a class private list called `inputReqiredFields`, which contains all the TextViews determined to require valid user input at submission. Each iteration of the for loop contains an `if.. else` statement. This checks if the `fieldToCheck` contains any characters besides spaces. If it doesn't, a function for setting the warnings in the field is triggered and our boolean is set to false. If it does contain any text, we will try to remove previously sat warnings in the text field. The 2 possible functions which the `if... else` may call where originally in the method itself, but where later extracted out to their own functions. The last thing the method does is to return the `emptyFieldsPresent` variable. 
+
+Lastly, I will summarise why I think this is a good code example. Firstly, when you have multiple methods which multiple classes use or should use; the extraction of them to interfaces is logical, cleaner, and allows me to quickly make enact changes across all implementing classes. The same goes for the view specific interfaces. The code example shows the usage of libraries to make the code more concise and is a more modern approach. The single method I have discussed has only one responsibility, is separated into multiple methods, uses informative variables names, and has a low cognitive complexity. 
 
 ##### Bad code example
+The file included in this example: 
+[ExportController.java](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/MVCControllers/ExportController.java) - Class
+
+This method takes in an instance of [TimeSheet](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/Models/TimeSheet.java), (one of our own models), creates a filename, create a file, and return the files absolute path.
+
+```java
+1 private String timeSheetName(TimeSheet sheet) {
+2        DateTime dt = new DateTime();
+3
+4        String name = "timesheet_";
+5        name += sheet.extractPeriod();
+6        name += "_"+dt.toDate().getTime();
+7        name += ".xlsx";
+8
+9        File file = new File(Environment.getExternalStorageDirectory().getAbsolutePath(), name);
+10       System.out.println(file.getAbsoluteFile());
+11       System.out.println(file.getAbsolutePath());
+12       return file.getAbsolutePath();
+13    }
+```
+The first thing you notice with this method is the name, it limits itself to something with a timesheets name, but does in fact also create a file. Therefore, should be called `createFileWithTimeSheet`, or something simular. My secound problem with this method is that the `dt` variable should be declared as `final` since it is not further modified. 
+
+The third problem is that line 4 and 7 should be class private constant variables instead and given more appropriate names like `TIME_SHEET_FILE_NAME` and `EXCEL_POSTFIX`. They should be constants since they are such important variables in this class and thus make them easier to see and change by placing it at the start of the class. 
+
+The binary operator `=+` is an unnecessary shortcut since Java offers more precise and safer solutions for string concatenation, such as the [StringBuilder class](https://docs.oracle.com/javase/7/docs/api/java/lang/StringBuilder.html).
+
+If the method name change as suggested previously is done, then line 4 to 7 could in-fact be extracted to a separate method either like this: 
+
+```java
+private String createTimeSheetFileName(Date dt, TimeSheet timeSheet) {
+    final StringBuilder sb = new StringBuilder();
+    sb.append(TIME_SHEET_FILE_NAME);
+    sb.append(sheet.extractPeriod());
+    sb.append(SEPARATOR);
+    sb.append(dt.toDate().getTime());
+    sb.append(EXCEL_POSTFIX);
+    return sb.toString();
+}
+```
+
+or by using creating a String builder method like this: 
+```java 
+private String createString(String... params){
+    final StringBuilder sb = new StringBuilder();
+        for(String param : params) {
+            sb.append(param);
+        }
+        return sb.toString();
+}
+```
+The latter method could be useful for many classes and therefore, may be placed in a globaly accesable `Utilitis` class. 
+
+My final issue with this code example is line 10 and 11, which I suspect is debugging statements not removed. Either way, since this is an Android application, these statements should either be replaced by a logger or a [Toast](https://developer.android.com/guide/topics/ui/notifiers/toasts) message, if the developer wants to express this information to the user.
+
+##### Bad code example - architecture
+**Observer architecture**
 
 ##### A refactored example
-
+**TimeSheet.java old and new createTimeRows method**
 
 ##### Professionalism
 
@@ -211,7 +270,5 @@ Two problems arise with this in regards to our application. Firstly, we have mad
     Group discussion
         Professionalism in your approach to software development
     You will include an individual discussion on 
-        A link to, and discussion of, code you consider good.
-        A link to, and discussion of, code you consider bad.
         A link to two pieces of code, a before and after refactoring.  This will include a discussion of why the code was refactored
         A personal reflection about professionalism in programming 
