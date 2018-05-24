@@ -258,7 +258,25 @@ The latter method could be useful for many classes and therefore, may be placed 
 My final issue with this code example is line 10 and 11, which I suspect is debugging statements not removed. Either way, since this is an Android application, these statements should either be replaced by a logger or a [Toast](https://developer.android.com/guide/topics/ui/notifiers/toasts) message, if the developer wants to express this information to the user.
 
 ##### Bad code example - architecture
-**Observer architecture**
+Files included: 
+
+The entirety of the [Observers folder](https://github.com/MarkusAJacobsen/NABL/tree/develop/app/src/main/java/com/ntnu/wip/nabl/Observers) and [Subscriptions.java](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/Network/Subscriptions.java)
+
+I wanted to include this code example as it presents a realisation I had about an architectural aspect with our application. This example will be about our current way of tackling asynchronous returns from our networking routines. As of now, we use an observer pattern and has the UML diagram as shown below. 
+
+<p align="center">
+  <img src="https://i.imgur.com/L5UPlh5.png" alt="NablObserverUML">
+</p>
+
+The observer pattern in itself is really simple and powerful, my problem with it is the number of concrete observers to create and the fact that there are a cleaner and more concise pattern for this: the dispatcher pattern. We did in the latter stages add-in, after talking it through it Mariusz Nowostawski, the `update(Subscription)` routine in the abstract observers. This does make our implementation easier and a little more precise, but does, funnily enough, resemble functionality that of the dispatcher pattern. In this is the `update()` routines are replaced with a `dispatch` routine, which takes two parameters: an event, and a generic object representing the data to be returned. 
+
+<p align="center">
+  <img src="https://doanduyhai.files.wordpress.com/2012/08/dispatcher1.png" alt="Dispatcher">
+</p>
+
+[Image URL and source](https://doanduyhai.wordpress.com/2012/08/04/design-pattern-the-asynchronous-dispatcher/)
+
+The 
 
 ##### A refactored example
 **TimeSheet.java old and new createTimeRows method**
