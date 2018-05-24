@@ -279,7 +279,58 @@ The observer pattern in itself is really simple and powerful, my problem with it
 This pattern introduces a dispatcher, which manages the EventManagers, which can be compared to the observers. A dispatcher is between the subjects and EventManagers, thus removing the need for every subject to register with an observer. The reactor pattern solves some server specific issues, but I think it would be a neater and cleaner solution in our application. 
 
 ##### A refactored example
-**TimeSheet.java old and new createTimeRows method**
+I will in this example look at a method from [TimeSheet.java](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/Models/TimeSheet.java) - Line 390-427
+
+The purpose of this method two things, first take a range of days (not as a param, but a class variable) and determine the range of months they span. Then return that month range as an String, e.g. 02.03.2018-15.03.2018 => "Mars" or 02.03.2018-03.04.2018 => "Mars-April". 
+
+```java
+1 public String extractPeriod() {
+2        if (workDays.size() == 0) {
+3            return "NONE";
+4        }
+5
+6        WorkDay earliest = workDays.get(0); // Start with the first in the list
+7        WorkDay last = workDays.get(workDays.size()-1); // Last in list is probably last
+8
+9        if (workDays.size() == 0) {
+10            last = workDays.get(0);
+11        }
+12        // Loop the workdays to see if the extraction is ordered
+13        for (WorkDay day: workDays) {
+14            // Is it the same object as earliest?
+15            if (day != earliest) {
+16                if (day.getDay().before(earliest)) {
+17                    earliest = day;
+18                }
+19            }
+20
+21            // Is the day after the last?
+22            if (day != last) {
+23                if (day.getDay().after(last)) {
+24                    last = day;
+25                }
+26            }
+27        }
+29
+30        // Earliest and last within same month
+31        if (earliest.getDay().get(Calendar.MONTH) == last.getDay().get(Calendar.MONTH)) {
+32            return earliest.getDay().getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.getDefault());
+33        } else { // Else create April - june
+34            return earliest.getDay().getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.getDefault())
+35                    +" - " + last.getDay().getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.getDefault());
+36        }
+37    }
+```
+
+The first thing I notice with this method is the two `if` statements starting at line 2 and 9. Firstly, these two does the exact same check: `(workDays.size() == 0)`. Secondly, since the first if does a `return`, the last if is never run. Also, notice how the second if checks if `workDays` is empty, then if true set `last` to the first element in the `workDay` list, effectively setting it to null. These `if` statements also checks `List.size() == 0`, this is frowned upon as Java Lists already have a dedicated function for doing this. To summarise, these to `if`s could be rewritten as such:
+
+```java
+if(workDays.isEmpty()) {
+    return null;
+}
+```
+
+Lines 7 and 8 declares and sets two variables. These are supposed to be the first and last item in the `workDay` list. I have a couple of issues with these lines, the first being the unnecessary in-line comments. These state something completely obvious, but by removing them would I also change the variable names to be more expressive.  
 
 ##### Professionalism
 
