@@ -330,14 +330,71 @@ if(workDays.isEmpty()) {
 }
 ```
 
-Lines 7 and 8 declares and sets two variables. These are supposed to be the first and last item in the `workDay` list. I have a couple of issues with these lines, the first being the unnecessary in-line comments. These state something completely obvious, but by removing them would I also change the variable names to be more expressive.  
+Lines 7 and 8 declares and sets two variables. These are supposed to be the first and last item in the `workDay` list. I have a couple of issues with these lines, the first being the unnecessary in-line comments. These state something completely obvious, but by removing them would I also change the variable names to be more expressive. When setting the `earliest` variable we use `List.get(0)` to extract the first element. 0 could be considered a "magic number", but is in my opinion okay. When setting the `last` variable, we use `List.get(List size - 1), if we did not have the initial check could this be a candidate for producing an out of bounds exception. That is if `workDays`' size where 0 we would try to extract -1. This way of getting a list's last item is generally what's recommended by StackOverflow, there are however Libraries which supplies various utility methods for Java, I will for this refactoring use [Google Guava](https://github.com/google/guava). Below is line 7 and 8 rewritten.
+
+```java
+WorkDay firstDay = Iterables.getFirst(workDays, null);
+WorkDay lastDay = Iterables.getLast(workDays);
+```
+
+The `for` loop checks if the `workDays` list is unsorted by checking that each element's date is not before or after the `earliest` and `last` dates. The loop could, in my opinion, be replaced with a method, and instead of doing the loop logic should instead sort the list. Then have a local variable of the `workDays` list, and sort it at the beginning of the method and the variables after the sort. `workDays` comes from `TimeSheet`'s contractor, and should in-fact be sorted there, then we could assume that the list is already sorted when reaching the `extractPeriod()` method. I will, to illustrate my points include the sorting method and utilise said local variable.
+
+The last `if` checks if `earliest`' and `last`' dates are within the same month if so return one string formatting, if not return another string formatting. The statements in this routine are quite long and are partly because of Android Calendar's syntax. Away if lighten the check in the `if` is to assign to local variables, instead of fetching the months in the check. In addition to making it easier to read is it also easier to debug. If any exceptions are thrown in the check only one line will come up in debug, but by separating it the real faulty line will be evident.
+
+Instead of having to possible exit points in the last `if`, a placeholder should be used to hold the return value, and then have one return at the end of the method. Additionaly, both the `if` and `else` does almost the same, so fetching the Calendars display name should be extracted to it's own function.  
+
+Below final refactored method. 
+
+```java
+private static final String SEPARATOR = "-";
+
+public TimeSheet(Context context, Company company, User user, List<WorkDay> workDays) {
+        this.context = context;
+        this.user = user;
+        this.company = company;
+        this.workDays = workDays;
+
+        sortWorkDays();
+        inizializeTimeSheet();
+    }
+
+public String extractPeriod() {
+    if(workDays.isEmpty()) {
+        return null;
+    }
+
+    final WorkDay firstDay = Iterables.getFirst(workDays, null);
+    final WorkDay lastDay = Iterables.getLast(workDays);
+
+    final Calendar firstWorkDayCalendar = firstDay.getDay();
+    final Calendar lastWorkDayCalendar = lastDay.getDay();
+
+    final int firstMonth = firstWorkDayCalendar.get(Calendar.MONTH);
+    final int lastMonth = lastWorkDayCalendar.get(Calendar.MONTH);
+
+    String toBeReturned = getCalendarDisplayName(firstWorkDayCalendar);
+
+    if(firstMonth != lastMonth) {
+        toBeReturned += SEPARATOR + getCalendarDisplayName(lastWorkDayCalendar);
+    }
+
+    return toBeReturned;
+}
+
+private void sortWorkDays() {
+    workDays.sort(Comparator.comparing(WorkDay::getDay));
+}
+
+private String getCalendarDisplayName(Calendar date){
+    return date.getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.getDefault());
+}
+```
 
 ##### Professionalism
 
-**WIP**
 
+**WIP**
     Group discussion
         Professionalism in your approach to software development
     You will include an individual discussion on 
-        A link to two pieces of code, a before and after refactoring.  This will include a discussion of why the code was refactored
         A personal reflection about professionalism in programming 
