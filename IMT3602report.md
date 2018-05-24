@@ -268,7 +268,7 @@ I wanted to include this code example as it presents a realisation I had about a
   <img src="https://i.imgur.com/L5UPlh5.png" alt="NablObserverUML">
 </p>
 
-The observer pattern in itself is really simple and powerful, my problem with it is the number of concrete observers to create and the fact that there are a cleaner and more concise pattern for this: the dispatcher pattern. We did in the latter stages add-in, after talking it through it Mariusz Nowostawski, the `update(Subscription)` routine in the abstract observers. This does make our implementation easier and a little more precise, but does, funnily enough, resemble functionality that of the dispatcher pattern. In this is the `update()` routines are replaced with a `dispatch` routine, which takes two parameters: an event, and a generic object representing the data to be returned. 
+The observer pattern in itself is really simple and powerful, my problem with it is the number of concrete observers to create and the fact that there are a cleaner and more concise pattern for this: the dispatcher pattern (reactor). We did in the latter stages add-in, after talking it through it Mariusz Nowostawski, the `update(Subscription)` routine in the abstract observers. This does make our implementation easier and a little more precise, but does, funnily enough, resemble functionality that of the dispatcher pattern. In this is the `update()` routines are replaced with a `dispatch` routine, which takes two parameters: an event, and a generic object representing the data to be returned. 
 
 <p align="center">
   <img src="https://doanduyhai.files.wordpress.com/2012/08/dispatcher1.png" alt="Dispatcher">
@@ -276,7 +276,7 @@ The observer pattern in itself is really simple and powerful, my problem with it
 
 [Image URL and source](https://doanduyhai.wordpress.com/2012/08/04/design-pattern-the-asynchronous-dispatcher/)
 
-The 
+This pattern introduces a dispatcher, which manages the EventManagers, which can be compared to the observers. A dispatcher is between the subjects and EventManagers, thus removing the need for every subject to register with an observer. The reactor pattern solves some server specific issues, but I think it would be a neater and cleaner solution in our application. 
 
 ##### A refactored example
 **TimeSheet.java old and new createTimeRows method**
