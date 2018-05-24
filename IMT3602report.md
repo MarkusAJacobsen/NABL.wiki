@@ -262,7 +262,7 @@ Files included:
 
 The entirety of the [Observers folder](https://github.com/MarkusAJacobsen/NABL/tree/develop/app/src/main/java/com/ntnu/wip/nabl/Observers) and [Subscriptions.java](https://github.com/MarkusAJacobsen/NABL/blob/develop/app/src/main/java/com/ntnu/wip/nabl/Network/Subscriptions.java)
 
-I wanted to include this code example as it presents a realisation I had about an architectural aspect with our application. This example will be about our current way of tackling asynchronous returns from our networking routines. As of now, we use an observer pattern and has the UML diagram as shown below. 
+I wanted to include this code example as it presents a realisation I had about an architectural aspect with our application. This example will be about our current way of tackling asynchronous returns from our networking routines, and how I want to change it. As of now, we use an observer pattern and has the UML diagram as shown below. 
 
 <p align="center">
   <img src="https://i.imgur.com/L5UPlh5.png" alt="NablObserverUML">
