@@ -18,7 +18,7 @@ To conclude, Java is most widely used in Android development, whereas Kotlin is 
 Due to this project being done in parallel with our Bachelor thesis, we did more of a remote development structure. This meant that most of the project management and communication were done through a Kanban board and a chatroom. 
  
 <p align="center">
-  <img src="https://i.imgur.com/uXKYk5V.png" alt="Project management - Taiga">
+  <img src="https://i.imgur.com/Wo0gxuR.png" alt="Project management - Taiga">
 </p>
 
 I acted as a project leader in that I created the initial tasks and delegated them. Other team members added additional tasks as the project matured. 
