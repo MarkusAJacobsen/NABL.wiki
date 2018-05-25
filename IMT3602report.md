@@ -400,3 +400,6 @@ When taking part in a team you have to adapt more than when working alone or wit
 ####### Professionalism in this project
 I have previously touched upon some of the professional aspects of this project, including the methods and the reason why. This paragraph will be dedicated to take a step from the technical and summarise professionalism in this project.                    
 
+We have had more of an open source methodology, than anything else. We sat up methods for ensuring code quality and had task boards to control development. I acted as a project leader, thus being able to manage and direct everything. Due to the short time spent in developing the application, we deemed various project management methods to not be necessary or too much overhead. However, as a consequence, some misunderstandings occurred about the use cases and requirements.
+
+Even though pull requests had to go through automated build tests and peer-review, the focus on code quality was not optimal, as we saw it in comparison with the time left. This was unfortunate, but as this project is scheduled to be developed further, future clean-ups are possible and should be prioritised.  
