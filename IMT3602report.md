@@ -188,13 +188,13 @@ Breakdown of the `private` members:
 
 In traditional Android Java, you have to find GUI elements as such: 
 ```java
-    private Button btn;
+    private Button save;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        btn = (Button) findViewById(R.id.activity2);
+        save = (Button) findViewById(R.id.saveButton);
 ```
 Two problems arise with this in regards to our application. Firstly, we have made our Presenters implement the Android [Activity](https://developer.android.com/reference/android/app/Activity), meaning that we do not have access to the `onCreate` routine in any views. Secondly, there exist libraries handling this way cleaner. The `@BindView()` annotation is from the ButterKnife library, and replaces the above code listing with a one-liner, declared in a similar fashion as a variable. 
 
@@ -232,12 +232,12 @@ The binary operator `=+` is an unnecessary shortcut since Java offers more preci
 If the method name change as suggested previously is done, then line 4 to 7 could in-fact be extracted to a separate method either like this: 
 
 ```java
-private String createTimeSheetFileName(Date dt, TimeSheet timeSheet) {
+private String createTimeSheetFileName(Date date, TimeSheet timeSheet) {
     final StringBuilder sb = new StringBuilder();
     sb.append(TIME_SHEET_FILE_NAME);
     sb.append(sheet.extractPeriod());
     sb.append(SEPARATOR);
-    sb.append(dt.toDate().getTime());
+    sb.append(date.toDate().getTime());
     sb.append(EXCEL_POSTFIX);
     return sb.toString();
 }
@@ -341,7 +341,7 @@ The `for` loop checks if the `workDays` list is unsorted by checking that each e
 
 The last `if` checks if `earliest`' and `last`' dates are within the same month if so return one string formatting, if not return another string formatting. The statements in this routine are quite long and are partly because of Android Calendar's syntax. Away if lighten the check in the `if` is to assign to local variables, instead of fetching the months in the check. In addition to making it easier to read is it also easier to debug. If any exceptions are thrown in the check only one line will come up in debug, but by separating it the real faulty line will be evident.
 
-Instead of having to possible exit points in the last `if`, a placeholder should be used to hold the return value, and then have one return at the end of the method. Additionaly, both the `if` and `else` does almost the same, so fetching the Calendars display name should be extracted to it's own function.  
+Instead of having to possible exit points in the last `if`, a placeholder should be used to hold the return value, and then have one return at the end of the method. Additionally, both the `if` and `else` does almost the same, so fetching the Calendars display name should be extracted to its own function.  
 
 Below final refactored method. 
 
@@ -356,7 +356,7 @@ public TimeSheet(Context context, Company company, User user, List<WorkDay> work
 
         sortWorkDays();
         inizializeTimeSheet();
-    }
+}
 
 public String extractPeriod() {
     if(workDays.isEmpty()) {
@@ -391,10 +391,12 @@ private String getCalendarDisplayName(Calendar date){
 ```
 
 ##### Professionalism
+Programming and professionalism are, in my opinion, largely based on experience. Meaning that you can only get so far with theory, and need perform our craft to go further. You will, as a programmer, always learn and experience new things, this is due to the nature of our field. Being an effective member of a team is crucial to any team-based crafts. I will in this section reflect upon some of my thought on professionalism in programming. 
 
+Being a good programmer and being a good team member is a balance, at least in the early years of being a professional programmer. In our field, there is a common practice to be caught up in minor details, refactoring, and time-consuming tasks with little overall value. You have to, in my opinion, balance the amount of time spent perfecting code, and the time spent producing real value for your employer. I am not stating that code quality is not important, but rather that this is a skill you must develop with experience and over time. For other departments, such as upper management or departments waiting for a delivery, modules/applications/systems are more important than if you write your "if" statements a little more concise. This may be relevant to your manager or other team members, but is a skill perfected over time, and learning to take a step back and see the larger picture is more important.
 
-**WIP**
-    Group discussion
-        Professionalism in your approach to software development
-    You will include an individual discussion on 
-        A personal reflection about professionalism in programming 
+When taking part in a team you have to adapt more than when working alone or with close friends. This means that you may have to be more compromisable, hearing everyone out, and realising to yourself that others may have better solutions. This is also the main way you gain new experience, by learning from more seasoned programmers. I believe this is hard for many people and will result in you falling out with colleagues. A team is only as strong as their weakest members, therefore is it the rest of the team's responsibility to strengthen them. The team should not be an arena for competition, but an encouraging environment.
+
+####### Professionalism in this project
+I have previously touched upon some of the professional aspects of this project, including the methods and the reason why. This paragraph will be dedicated to take a step from the technical and summarise professionalism in this project.                    
+
